@@ -46,3 +46,8 @@ html.gated .gate{display:flex}
  .gfoot{margin-top:26px;flex-direction:column;gap:6px;white-space:normal}
 }
 @media (max-height:640px) and (max-width:820px){.gcard{padding:24px 22px 20px}.gtop{margin-bottom:18px}.gacts{margin-top:20px}.gfoot{margin-top:18px}}
+
+/* profile picture on the unlock card */
+.gpfp{width:66px;height:66px;border-radius:50%;padding:3px;margin:0 0 22px;background:#fff;box-shadow:0 0 0 1px rgba(91,124,240,.38),0 10px 24px -14px rgba(11,29,58,.45)}
+.gpfp img{display:block;width:60px;height:60px;border-radius:50%;object-fit:cover}
+@media (max-width:820px){.gpfp{width:62px;height:62px;margin-bottom:18px}.gpfp img{width:56px;height:56px}}

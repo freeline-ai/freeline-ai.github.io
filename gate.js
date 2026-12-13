@@ -10,6 +10,7 @@ g.className='gate';g.id='gate';g.setAttribute('role','dialog');g.setAttribute('a
 g.innerHTML='<div class="gcard">'
  +'<div class="gtop"><span class="gbrand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#5b7cf0"/><path d="M5 11h12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="14.6" cy="11" r="2.1" fill="#fff"/></svg>Freeline</span>'
  +'<span class="glock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>locked</span></div>'
+ +'<div class="gpfp"><img src="assets/pfp.jpg" alt="@devameer0 on x" width="60" height="60" decoding="async"></div>'
  +'<h2 id="gtitle">follow <span class="ghandle">@devameer0</span><br>on x to unlock <em>freeline</em></h2>'
  +'<p class="gsub">it\'s free.</p>'
  +'<div class="gacts">'
