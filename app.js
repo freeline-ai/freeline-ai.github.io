@@ -165,7 +165,7 @@ function copy(text,btn,idle){
   function fallback(){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
 }
 
-fetch('tools.json').then(r=>r.json()).then(init).catch(e=>{console.error(e);$('#list').innerHTML='<div class="noresult"><h3>Could not load the list</h3><p>Please refresh the page to try again.</p></div>'});
+fetch('tools.json?v=20261214').then(r=>r.json()).then(init).catch(e=>{console.error(e);$('#list').innerHTML='<div class="noresult"><h3>Could not load the list</h3><p>Please refresh the page to try again.</p></div>'});
 
 function init(data){
   const tools=data.tools,meta=data.meta,byId=Object.fromEntries(tools.map(t=>[t.id,t]));
