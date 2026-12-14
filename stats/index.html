@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeline stats</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2357e0c9'/%3E%3Cpath d='M6 12h12' stroke='%2304120f' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='16.5' cy='12' r='2.2' fill='%2304120f'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/piwi/SpaceGrotesk.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="stats.css?v=20261214c">
+</head>
+<body class="skel">
+<div class="atmo" aria-hidden="true"><div class="grid"></div><i class="blob a"></i><i class="blob b"></i></div>
+<header class="top">
+  <span class="brand">
+    <svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="7" fill="#57e0c9"/><path d="M5.5 11h11" stroke="#04120f" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.4" cy="11" r="2.1" fill="#04120f"/></svg>
+    <span>Freeline</span><i>stats</i>
+  </span>
+  <span class="sync" id="sync"><i class="live"></i><span id="syncT">loading</span></span>
+</header>
+
+<main>
+  <section class="lead">
+    <div class="in" style="--d:.05s">
+      <span class="eyebrow">Visits today</span>
+      <span class="big" id="today">0</span>
+      <p class="leadcap" id="leadcap">Page loads since midnight, Lagos time.</p>
+    </div>
+    <div class="pair in" style="--d:.15s">
+      <div><div class="lab">Unique today</div><div class="num" id="uToday">0</div><div class="sub" id="uTodaySub">people</div></div>
+      <div><div class="lab">Yesterday</div><div class="num" id="yest">0</div><div class="sub" id="yestSub">visits</div></div>
+      <div><div class="lab">All-time visits</div><div class="num" id="allV">0</div><div class="sub" id="since">&nbsp;</div></div>
+      <div><div class="lab">All-time unique</div><div class="num" id="allU">0</div><div class="sub">different browsers</div></div>
+    </div>
+  </section>
+
+  <section class="panel in" style="--d:.25s">
+    <div class="phead">
+      <div><h2>Visits per day</h2><p id="rangeNote">Last 30 days</p></div>
+      <div class="seg" role="group" aria-label="Range">
+        <button type="button" data-r="7" aria-pressed="false">7d</button>
+        <button type="button" data-r="30" aria-pressed="true">30d</button>
+        <button type="button" data-r="90" aria-pressed="false">90d</button>
+      </div>
+    </div>
+    <div class="key"><span><i></i>Visits</span><span><i></i>Unique visitors</span></div>
+    <div class="chart" id="chart" role="img" aria-label="Daily visits chart">
+      <div class="empty" id="empty">No visits yet. They show up here after the first page load.</div>
+      <div class="tip" id="tip"><b id="tipD"></b><div class="v"><span><i></i>Visits</span><span id="tipV"></span></div><div class="u"><span><i></i>Unique</span><span id="tipU"></span></div></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="panel in" style="--d:.35s">
+      <div class="phead"><div><h2>Where they came from</h2><p id="refNote">Top sites, last 30 days</p></div></div>
+      <ol class="refs" id="refs"></ol>
+    </section>
+    <section class="panel in" style="--d:.42s">
+      <div class="phead"><div><h2>Day by day</h2><p>Newest first</p></div></div>
+      <table><thead><tr><th>Day</th><th>Visits</th><th>Unique</th></tr></thead><tbody id="rows"></tbody></table>
+      <button class="more" id="more" type="button" hidden>Show all days</button>
+    </section>
+  </div>
+  <div class="fine"><span>Days are counted in Lagos time (WAT).</span><span>Only a random browser id, the page and the referring site are stored.</span></div>
+</main>
+<script src="stats.js?v=20261214c"></script>
+</body>
+</html>
