@@ -4,71 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Freeline: free AI tools, sorted by what they make</title>
-<meta name="description" content="AI tools with a real free plan, checked on each tool's own pricing page. Sorted by what they make, with the exact limits written down.">
-<meta name="theme-color" content="#8fd5f1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235b7cf0'/%3E%3Cpath d='M6 12h12' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='16.5' cy='12' r='2.2' fill='white'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/InterTight.woff" as="font" type="font/woff" crossorigin>
+<meta name="description" content="80 AI tools with a free plan, each checked on its own pricing page. Sorted by what they make, with the free plan limits written out.">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2357e0c9'/%3E%3Cpath d='M6 12h12' stroke='%2304120f' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='16.5' cy='12' r='2.2' fill='%2304120f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/piwi/SpaceGrotesk.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/piwi/Inter.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>(function(){var u=false;try{u=localStorage.getItem('freeline-unlocked')==='1'}catch(e){}if(!u){document.documentElement.classList.add('gated');document.documentElement.style.overflow='hidden'}})();</script>
 <link rel="stylesheet" href="gate.css">
 </head>
 <body>
 <script src="gate.js"></script>
-<div class="atmo"><canvas id="bg" width="96" height="60"></canvas></div>
+<div class="atmo" aria-hidden="true"><div class="grid"></div><i class="blob a"></i><i class="blob b"></i></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#hero" aria-label="Freeline home">
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#5b7cf0"/><path d="M5 11h12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="14.6" cy="11" r="2.1" fill="#fff"/></svg>
-    <span>Freeline</span>
-  </a>
-  <nav class="links" aria-label="Sections">
-    <a href="#today">Today</a><a href="#new">New</a><a href="#tools">Tools</a><a href="#method">Method</a>
-  </nav>
-  <div class="right">
-    <span class="upd" id="navUpd"></span>
-    <div class="navcta"><a class="btn" href="#tools"><span class="lbl">Browse tools</span><span class="dot"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+  <div class="navin">
+    <a class="brand" href="#hero" aria-label="Freeline home">
+      <svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="7" fill="#57e0c9"/><path d="M5.5 11h11" stroke="#04120f" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.4" cy="11" r="2.1" fill="#04120f"/></svg>
+      <span>Freeline</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#today">Today</a><a href="#new">New</a><a href="#tools">All tools</a><a href="#method">How it works</a>
+    </nav>
+    <div class="right">
+      <span class="upd" id="navUpd"></span>
+      <a class="btn sm" href="#tools">Browse tools <svg class="ar" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </header>
 
 <main>
   <section class="hero" id="hero">
-    <h1 id="h1"><span class="hl">Free</span> AI tools,<br>sorted by what they make</h1>
-    <p class="trust fade-up" style="--d:1.15s"><span id="trustN">81</span> tools, each checked on its own pricing page.<span class="mono" id="trustD"></span></p>
-    <a class="btn lg fade-up cta" style="--d:1.3s" href="#tools">Browse the list<span class="dot"><svg width="16" height="16" viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="#0b1d3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <div class="cats" id="cats"></div>
+    <div class="hin">
+      <div class="badge fade-up" style="--d:.05s"><i class="live"></i><b><span id="badgeN">80</span> free AI tools</b><span class="sep">·</span><span>updated <span id="badgeD">13 Dec 2026</span></span></div>
+      <h1 id="h1"><span class="hl">Free</span> AI tools,<br>sorted by what they make</h1>
+      <p class="trust fade-up" style="--d:.3s"><span id="trustN">80</span> AI tools that have a free plan. Each one was checked on its own pricing page, and the free plan limits are written next to it.<span class="mono" id="trustD" hidden></span></p>
+      <div class="hcta fade-up" style="--d:.42s">
+        <a class="btn lg" href="#tools">Browse the list <svg class="ar" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn lg ghost" href="#today">See today's tool</a>
+      </div>
+      <div class="htrust fade-up" style="--d:.54s">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Checked on each pricing page</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free plan limits listed</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sorted by what they make</span>
+      </div>
+    </div>
+    <div class="cats fade-up" id="cats" style="--d:.66s"></div>
   </section>
 
-  <section class="statement" id="statement"><div class="pin"><p id="stmt">Every tool here has a free plan<br> we checked on its own pricing page,<br> and we write down what you get, where it stops<br> and the day we looked. No guessing, no hype</p></div></section>
+  <section class="statement" id="statement">
+    <div class="pin">
+      <span class="eyebrow">How the list works</span>
+      <p id="stmt">Every tool here has a free plan. We check it on the tool's own pricing page and write down what you get for free, where the free plan stops, and the date we checked.</p>
+    </div>
+  </section>
 
   <section class="split" id="today">
-    <div class="l">
-      <h2 id="h2">A free tool worth<br>opening today</h2>
-      <div class="row" id="row">
-        <div class="who"><span class="tag mono" id="todayDate"></span><h3 id="tName"></h3><span class="cat mono" id="tCat"></span></div>
-        <div class="what">
-          <p><strong id="tFree"></strong> <span id="tDoes"></span></p>
-          <div class="acts">
-            <button class="pillbtn" id="tCopy" type="button"><span class="t">Copy X line</span></button>
-            <a class="pillbtn ghost" id="tLink" target="_blank" rel="noopener">Pricing page</a>
-          </div>
-        </div>
+    <div class="wrap">
+      <div class="sechead">
+        <span class="eyebrow">Tool of the day</span>
+        <h2 id="h2">A free tool to try today</h2>
       </div>
-      <div class="cycle"><span class="lab" id="cycLab"></span><div class="ticks" id="ticks"></div></div>
+      <div class="tcard">
+        <div class="l">
+          <div class="row on" id="row">
+            <div class="who"><span class="tag mono" id="todayDate"></span><h3 id="tName"></h3><span class="cat mono" id="tCat"></span></div>
+            <div class="what">
+              <p class="tdoes" id="tDoesLine"></p>
+              <p><strong id="tFree"></strong> <span id="tDoes"></span></p>
+              <div class="acts">
+                <button class="pillbtn" id="tCopy" type="button"><span class="t">Copy X post</span></button>
+                <a class="pillbtn ghost" id="tLink" target="_blank" rel="noopener">Pricing page</a>
+              </div>
+            </div>
+          </div>
+          <div class="cycle"><span class="lab" id="cycLab"></span><div class="ticks" id="ticks"></div></div>
+        </div>
+        <div class="r"><div class="poster" id="poster" aria-hidden="true">
+          <svg class="rings" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(87,224,201,.16)" stroke-width="1"><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="220"/><circle cx="200" cy="200" r="270"/></g></svg>
+          <span class="plabel mono">Tool of the day</span>
+          <span class="initial" id="pInitial"></span>
+          <span class="pfoot"><span class="mono" id="pDate"></span><span class="ptype mono" id="pType"></span></span>
+        </div></div>
+      </div>
     </div>
-    <div class="r"><div class="poster" id="poster" aria-hidden="true">
-      <svg class="rings" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"><circle cx="200" cy="230" r="70"/><circle cx="200" cy="230" r="120"/><circle cx="200" cy="230" r="170"/><circle cx="200" cy="230" r="220"/><circle cx="200" cy="230" r="270"/></g></svg>
-      <span class="plabel mono">Tool of the day</span>
-      <span class="initial" id="pInitial"></span>
-      <span class="pfoot"><span class="mono" id="pDate"></span><span class="ptype mono" id="pType"></span></span>
-    </div></div>
   </section>
 
   <section class="dir" id="tools">
     <div class="wrap">
       <div class="newband" id="new">
         <div class="nh">
-          <h2>New <em>lately</em></h2>
-          <div class="seg win" id="win" role="tablist" aria-label="Launch window">
+          <div class="sechead">
+            <span class="eyebrow">Recently added</span>
+            <h2>New tools</h2>
+          </div>
+          <div class="seg win" id="win" role="tablist" aria-label="Time range">
             <button type="button" data-d="7">This week</button><button type="button" data-d="30">This month</button><button type="button" data-d="60" class="on">Last 60 days</button>
           </div>
         </div>
@@ -76,8 +106,11 @@
       </div>
 
       <div class="listhead">
-        <h2>The <em>list</em></h2>
-        <p>Search, filter, copy a line for X. Every row links to the tool's own pricing page. <span class="mono" id="listUpd"></span></p>
+        <div class="sechead">
+          <span class="eyebrow">All tools</span>
+          <h2>The full list</h2>
+        </div>
+        <p>Search or filter to find a tool. Each row links to the tool's own pricing page. <span class="mono" id="listUpd"></span></p>
       </div>
 
       <div class="toolbar" id="toolbar">
@@ -85,7 +118,7 @@
           <input id="q" type="search" placeholder="Search tools, like video or voice" autocomplete="off" spellcheck="false">
           <kbd class="mono">/</kbd></label>
         <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
-        <div class="seg types" id="types" aria-label="Free type"></div>
+        <div class="seg types" id="types" aria-label="Free plan type"></div>
       </div>
 
       <div class="count mono" id="count"></div>
@@ -96,13 +129,19 @@
   <footer class="foot" id="method">
     <div class="wrap">
       <div class="cols">
-        <div><h4 class="mono">How a tool gets in</h4><p>Each tool is checked against its own pricing page. If that page shows a free plan, what it says gets written down as is. If it can't be confirmed there, the tool stays out.</p></div>
+        <div class="fbrand">
+          <a class="brand" href="#hero" aria-label="Freeline home">
+            <svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="7" fill="#57e0c9"/><path d="M5.5 11h11" stroke="#04120f" stroke-width="1.9" stroke-linecap="round"/><circle cx="14.4" cy="11" r="2.1" fill="#04120f"/></svg>
+            <span>Freeline</span>
+          </a>
+          <p>Free AI tools, sorted by what they make. Each tool is checked on its own pricing page.</p>
+        </div>
+        <div><h4 class="mono">How a tool gets in</h4><p>We check each tool on its own pricing page. If the page shows a free plan, we add the tool and write down what the free plan includes. If we can't confirm a free plan there, the tool stays off the list.</p></div>
         <div><h4 class="mono">The three labels</h4>
-          <ul class="legend"><li><i class="d f"></i><b>Free forever</b> The free plan has no end date and no stated cap.</li><li><i class="d l"></i><b>Free tier with limits</b> It stays free, with the limits written on the row.</li><li><i class="d c"></i><b>Free credits only</b> A one-time or short-lived starter balance.</li></ul></div>
-        <div><h4 class="mono">Before you rely on one</h4><p>Limits change. Each row shows the day it was checked and links to the pricing page, so you can confirm it in one click.</p><p class="mono" id="footUpd"></p></div>
+          <ul class="legend"><li><i class="d f"></i><div><b>Free forever</b><span>The free plan has no end date and no listed limit.</span></div></li><li><i class="d l"></i><div><b>Free tier with limits</b><span>Free to use, with limits. The limits are written on the row.</span></div></li><li><i class="d c"></i><div><b>Free credits only</b><span>Free credits you get once, or that run out after a short time.</span></div></li></ul></div>
+        <div><h4 class="mono">Before you rely on a tool</h4><p>Free plan limits can change. Each row shows the date it was checked and links to the pricing page, so you can check it yourself.</p><p class="mono" id="footUpd"></p></div>
       </div>
-      <div class="bigmark" aria-hidden="true">Freeline</div>
-      <div class="fine mono"><span>Freeline</span><span>Not affiliated with any tool listed.</span></div>
+      <div class="fine mono"><span>Freeline</span><span>Not affiliated with any tool on this list.</span></div>
     </div>
   </footer>
 </main>

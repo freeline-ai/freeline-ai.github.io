@@ -44,10 +44,10 @@ function paint(chars,p,spread,final,accent,ghost,hlFinal){
     s.filter=bl>.05?'blur('+bl.toFixed(2)+'px)':'none';
   }
 }
-const INK=[11,29,58],ACC=[63,124,255],HLF=[91,124,240],WHITE=[255,255,255];
-const DGHOST=[92,111,146],DACC=[143,230,244];
+const INK=[234,242,241],ACC=[87,224,201],HLF=[111,240,214],WHITE=[18,32,34];
+const DGHOST=[60,84,82],DACC=[87,224,201];
 const h1=split($('#h1')),stmt=split($('#stmt')),h2=split($('#h2'));
-paint(h1,0,.35,INK,ACC,WHITE,HLF);paint(stmt,0,.16,INK,ACC,WHITE);paint(h2,0,.35,WHITE,DACC,DGHOST);
+paint(h1,0,.35,INK,ACC,WHITE,null);paint(stmt,0,.16,INK,ACC,WHITE);paint(h2,0,.35,WHITE,DACC,DGHOST);
 
 /* ---------- bowl glow ---------- */
 const KEYS=[0,.03,.08,.18,.40,.66,.87,1.15,1.43,1.8];
@@ -55,9 +55,10 @@ const TIP=[.30,.45,.65,.80,.95,1.05,1.05,1.10,1.30,2.40];
 const HALF=[.34,.38,.38,.38,.38,.46,.66,.90,1.60,3.00];
 const SOFT=[.22,.26,.22,.22,.19,.16,.13,.10,.10,.10];
 function interp(a,q){if(q<=KEYS[0])return a[0];for(let i=1;i<KEYS.length;i++){if(q<=KEYS[i]){const t=(q-KEYS[i-1])/(KEYS[i]-KEYS[i-1]);return a[i-1]+(a[i]-a[i-1])*t}}return a[a.length-1]}
-const cv=$('#bg'),cx=cv.getContext('2d'),img=cx.createImageData(96,60);
+const cv=$('#bg'),cx=cv&&cv.getContext('2d'),img=cx&&cx.createImageData(96,60);
 const C0=[255,255,255],C1=[210,218,255],C2=[143,213,241],RND=.25;
 function draw(tip,half,soft){
+  if(!cx)return;
   const W=96,H=60,asp=innerWidth/innerHeight,N=48,pts=[];
   for(let k=0;k<N;k++){const yy=-.3+(tip+.3)*k/(N-1);pts.push([half*asp*Math.pow(Math.max(0,1-yy/tip),.72),yy])}
   const d=img.data;
@@ -102,11 +103,11 @@ function frame(now){
   const solid=q>2.0&&Math.abs(cur.tip-2.4)<.02;
   if(!(solid&&drawnSolid)){draw(cur.tip,cur.half,cur.soft);drawnSolid=solid}
   if(!heroDone){
-    const p=clamp((now-startT)/1250);paint(h1,p,.35,INK,ACC,WHITE,HLF);if(p>=1)heroDone=true;
+    const p=clamp((now-startT)/1250);paint(h1,p,.35,INK,ACC,WHITE,null);if(p>=1)heroDone=true;
   }
   requestAnimationFrame(frame);
 }
-if(reduce){paint(h1,1,.35,INK,ACC,WHITE,HLF);cur=targetFor(0,0)}
+if(reduce){paint(h1,1,.35,INK,ACC,WHITE,null);cur=targetFor(0,0)}
 
 /* ---------- scroll scenes ---------- */
 const nav=$('#nav'),stmtEl=$('#stmt'),splitEl=$('#today'),row=$('#row'),poster=$('#poster'),rings=poster.querySelector('.rings');
@@ -114,12 +115,13 @@ function onScroll(){
   const H=innerHeight,q=scrollY/H;
   const s=clamp((q-.69)/.74);
   stmtEl.style.transform='translateY('+(.205*(1-s)*H).toFixed(1)+'px)';
-  const p=clamp((q-.56)/1.5);
+  const sr=stmtEl.getBoundingClientRect();
+  const p=clamp((innerHeight*.95-sr.top)/(innerHeight*.55));
   paint(stmt,p,.16,INK,ACC,WHITE);
   nav.classList.toggle('on',p>.4);
   const top=splitEl.getBoundingClientRect().top;
-  const p2=clamp((.8-top/H)/.65);
-  paint(h2,p2,.35,WHITE,DACC,DGHOST);
+  const p2=clamp((H*.98-top)/(H*.42));
+  paint(h2,p2,.35,INK,DACC,DGHOST);
   row.classList.toggle('on',p2>.92);
   const z=clamp(1-top/H);
   poster.style.transform='scale('+(1.08-.08*z).toFixed(4)+')';
@@ -163,17 +165,17 @@ function copy(text,btn,idle){
   function fallback(){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
 }
 
-fetch('tools.json').then(r=>r.json()).then(init).catch(e=>{console.error(e);$('#list').innerHTML='<div class="noresult"><h3>Could not load the list</h3><p>Open this page through a web server so tools.json can load.</p></div>'});
+fetch('tools.json').then(r=>r.json()).then(init).catch(e=>{console.error(e);$('#list').innerHTML='<div class="noresult"><h3>Could not load the list</h3><p>Please refresh the page to try again.</p></div>'});
 
 function init(data){
   const tools=data.tools,meta=data.meta,byId=Object.fromEntries(tools.map(t=>[t.id,t]));
   const upd=fmt(meta.updated);
-  $('#navUpd').textContent='Updated '+upd;$('#trustN').textContent=tools.length;$('#trustD').textContent='Last updated '+upd;$('#listUpd').textContent='Last updated '+upd;$('#footUpd').textContent='Last updated '+upd;
+  $('#navUpd').textContent='Updated '+upd;const bn=$('#badgeN'),bd=$('#badgeD');if(bn)bn.textContent=tools.length;if(bd)bd.textContent=upd;$('#trustN').textContent=tools.length;$('#trustD').textContent='Last updated '+upd;$('#listUpd').textContent='Last updated '+upd;$('#footUpd').textContent='Last updated '+upd;
   const counts={};tools.forEach(t=>counts[t.category]=(counts[t.category]||0)+1);
 
   /* hero category grid */
   const dl=[1.25,1.32,1.39,1.46,1.42,1.49,1.56,1.63,1.6,1.67,1.74,1.81];
-  $('#cats').innerHTML=['All',...CATS].map((c,i)=>'<button class="cell" type="button" data-cat="'+esc(c)+'" style="--d:'+dl[i]+'s" aria-label="'+esc(c)+'">'+svg(c)+'<span class="nm">'+esc(c==='All'?'All tools':c)+'</span><span class="ct">'+(c==='All'?tools.length:counts[c])+'</span></button>').join('');
+  $('#cats').innerHTML=['All',...CATS].map((c,i)=>'<button class="cell" type="button" data-cat="'+esc(c)+'" aria-label="'+esc(c+(c==='All'?' tools':''))+', '+(c==='All'?tools.length:counts[c])+' tools">'+'<span class="ic">'+svg(c)+'</span>'+'<span class="nm">'+esc(c==='All'?'All tools':c)+'</span><span class="ct">'+(c==='All'?tools.length:counts[c])+'</span></button>').join('');
   $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;state.cat=b.dataset.cat;render();document.getElementById('tools').scrollIntoView({behavior:'smooth'})});
 
   /* tool of the day */
@@ -182,14 +184,15 @@ function init(data){
   const pick=order[dayNum%order.length];
   const dd=parse(todayStr);
   const dlabel=DOW[dd.getUTCDay()]+' '+dd.getUTCDate()+' '+MON[dd.getUTCMonth()];
-  $('#todayDate').textContent='Tool of the day, '+dlabel;
+  $('#todayDate').textContent=dlabel;
   $('#tName').textContent=pick.name;$('#tCat').textContent=pick.category;
-  $('#tFree').textContent=pick.free;$('#tDoes').textContent=pick.does;
+  $('#tFree').textContent=pick.free;$('#tDoes').textContent='';
+  const tdl=$('#tDoesLine');if(tdl)tdl.textContent=pick.does;
   $('#tLink').href=pick.pricingUrl;
   $('#pInitial').textContent=pick.name.trim()[0].toUpperCase();
   $('#pDate').textContent=dlabel;$('#pType').textContent=pick.freeType;
-  const di=dayNum%order.length;$('#cycLab').textContent='Pick '+(di+1)+' of '+order.length+' in the daily cycle';$('#ticks').innerHTML=order.map((_,i)=>'<i class="'+(i===di?'on':i<di?'past':'')+'"></i>').join('');
-  $('#tCopy').addEventListener('click',e=>copy(pick.x,e.currentTarget,'Copy X line'));
+  const di=dayNum%order.length;$('#cycLab').textContent='Day '+(di+1)+' of '+order.length;$('#ticks').innerHTML=order.map((_,i)=>'<i class="'+(i===di?'on':i<di?'past':'')+'"></i>').join('');
+  $('#tCopy').addEventListener('click',e=>copy(pick.x,e.currentTarget,'Copy X post'));
 
   /* new band */
   let win=60;
@@ -197,7 +200,7 @@ function init(data){
   function renderNew(){
     const cut=dayNum-win;
     const list=tools.filter(t=>t.isNew&&t.launched&&Math.floor(parse(t.launched).getTime()/864e5)>=cut).sort((a,b)=>b.launched.localeCompare(a.launched));
-    tiles.innerHTML=list.length?list.map((t,i)=>'<article class="tile" style="animation-delay:'+i*60+'ms"><div class="top"><h3><a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.name)+'</a></h3><span class="when">Launched '+esc(fmt(t.launched).replace(/ 20\d\d$/,''))+'</span></div><p>'+esc(t.does)+'</p><p class="mono" style="font-size:12px;color:var(--mute)">'+esc(t.category)+'</p><div class="foot2"><div class="ftype '+TCLS[t.freeType]+'" style="margin:0"><i></i>'+esc(t.freeType)+'</div><button class="copy" type="button" data-id="'+esc(t.id)+'">'+copyIcon+'<span class="t">Copy X line</span></button></div><p style="font-size:14px;color:var(--ink)">'+esc(t.free)+'</p></article>').join(''):'<p class="empty">Nothing new has launched in this window yet. Try a longer one.</p>';
+    tiles.innerHTML=list.length?list.map((t,i)=>'<article class="tile" style="animation-delay:'+i*60+'ms"><div class="top"><h3><a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.name)+'</a></h3><span class="when">Launched '+esc(fmt(t.launched).replace(/ 20\d\d$/,''))+'</span></div><p>'+esc(t.does)+'</p><p class="mono" style="font-size:12px;color:var(--mute)">'+esc(t.category)+'</p><div class="foot2"><div class="ftype '+TCLS[t.freeType]+'" style="margin:0"><i></i>'+esc(t.freeType)+'</div><button class="copy" type="button" data-id="'+esc(t.id)+'">'+copyIcon+'<span class="t">Copy X post</span></button></div><p style="font-size:14px;color:var(--ink)">'+esc(t.free)+'</p></article>').join(''):'<p class="empty">No new tools in this time range. Try a longer one.</p>';
   }
   $('#win').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;win=+b.dataset.d;[...$('#win').children].forEach(x=>x.classList.toggle('on',x===b));renderNew()});
   renderNew();
@@ -223,7 +226,7 @@ function init(data){
     [...$('#types').children].forEach(b=>b.classList.toggle('on',b.dataset.t===state.type));
     const rows=base.filter(t=>state.cat==='All'||t.category===state.cat);
     $('#count').textContent='Showing '+rows.length+' of '+tools.length+' tools'+(state.cat!=='All'?' in '+state.cat:'');
-    if(!rows.length){listEl.className='list';listEl.innerHTML='<div class="noresult"><h3>Nothing matches that.</h3><p>Try a shorter search, or clear the filters.</p><button class="pillbtn" style="background:var(--ink);color:#fff" id="clr" type="button">Clear filters</button></div>';$('#clr').onclick=()=>{state.q='';state.cat='All';state.type='All';qi.value='';render()};first=false;return}
+    if(!rows.length){listEl.className='list';listEl.innerHTML='<div class="noresult"><h3>No tools match that</h3><p>Try a shorter search, or clear the filters.</p><button class="pillbtn" id="clr" type="button">Clear filters</button></div>';$('#clr').onclick=()=>{state.q='';state.cat='All';state.type='All';qi.value='';render()};first=false;return}
     let i=0,html='';
     CATS.forEach(c=>{
       const g=rows.filter(t=>t.category===c).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
@@ -237,10 +240,10 @@ function init(data){
   function row_(t,i){
     return '<article class="tool" style="--i:'+i+'"><div class="nm"><a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.name)+arrowIcon+'</a>'+(t.isNew?'<span class="badge" title="'+esc(t.newNote||'')+'">New</span>':'')+'</div>'
      +'<div class="does">'+esc(t.does)+'</div>'
-     +'<div class="fr"><div class="ftype '+TCLS[t.freeType]+'"><i></i>'+esc(t.freeType)+'</div><p class="free">'+esc(t.free)+'</p><span class="chk">checked '+esc(fmt(t.checked))+' &middot; <a href="'+esc(t.pricingUrl)+'" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:2px">pricing page</a></span></div>'
-     +'<div class="act"><button class="copy" type="button" data-id="'+esc(t.id)+'" title="'+esc(t.x)+'">'+copyIcon+'<span class="t">Copy X line</span></button></div></article>';
+     +'<div class="fr"><div class="ftype '+TCLS[t.freeType]+'"><i></i>'+esc(t.freeType)+'</div><p class="free">'+esc(t.free)+'</p><span class="chk">Checked '+esc(fmt(t.checked))+' &middot; <a href="'+esc(t.pricingUrl)+'" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:2px">Pricing page</a></span></div>'
+     +'<div class="act"><button class="copy" type="button" data-id="'+esc(t.id)+'" title="'+esc(t.x)+'">'+copyIcon+'<span class="t">Copy X post</span></button></div></article>';
   }
-  document.addEventListener('click',e=>{const b=e.target.closest('.copy[data-id]');if(!b)return;const t=byId[b.dataset.id];if(t)copy(t.x,b,'Copy X line')});
+  document.addEventListener('click',e=>{const b=e.target.closest('.copy[data-id]');if(!b)return;const t=byId[b.dataset.id];if(t)copy(t.x,b,'Copy X post')});
   render();
   window.__ready=true;
   if(location.hash&&location.hash.length>1)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),50);

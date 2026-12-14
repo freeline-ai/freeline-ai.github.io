@@ -13,12 +13,12 @@ g.innerHTML='<div class="gwrap"><div class="gcard">'
  +'<div class="gav"><span class="gring"><img src="assets/pfp.jpg" alt="@devameer0 on x" width="96" height="96" decoding="async"></span><span class="gx" aria-hidden="true">'+XLOGO+'</span></div>'
  +'<p class="guser mono">@devameer0</p>'
  +'<h2 id="gtitle">Follow to unlock 80 free AI tools</h2>'
- +'<p class="gsub">Follow <b>@devameer0</b> on X first to unlock all 80 free AI tools, sorted by what they make.</p>'
+ +'<p class="gsub">Follow <b>@devameer0</b> on X to unlock the full list of 80 free AI tools.</p>'
  +'<div class="gacts">'
  +'<a class="gfull gprimary" id="gFollow" href="'+FOLLOW+'" target="_blank" rel="noopener"><span class="gi x">'+XLOGO+'</span><span class="gl">Follow @devameer0 on X</span><span class="gi ar">'+ARROW+'</span></a>'
- +'<button class="gfull gsecond" id="gUnlockBtn" type="button" disabled aria-disabled="true"><span class="gi lk">'+LOCK+'</span><span class="gi op">'+OPEN+'</span><span class="gl">I\'ve followed, open site</span><span class="gi ar2">'+ARROW+'</span></button>'
+ +'<button class="gfull gsecond" id="gUnlockBtn" type="button" disabled aria-disabled="true"><span class="gi lk">'+LOCK+'</span><span class="gi op">'+OPEN+'</span><span class="gl">I\'ve followed, open the site</span><span class="gi ar2">'+ARROW+'</span></button>'
  +'</div>'
- +'<p class="ghint" id="gHint">Tap Follow above first, then tap I\'ve followed, open site.</p>'
+ +'<p class="ghint" id="gHint">Tap Follow first. Then tap I\'ve followed, open the site.</p>'
  +'</div></div>';
 function mount(){
   document.body.appendChild(g);
@@ -51,7 +51,7 @@ function showUnlock(){
   const b=document.getElementById('gUnlockBtn');
   b.disabled=false;b.removeAttribute('aria-disabled');b.classList.add('ready');
   g.classList.add('is-ready');
-  document.getElementById('gHint').textContent='Now tap I\'ve followed, open site.';
+  document.getElementById('gHint').textContent='Now tap I\'ve followed, open the site.';
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('#gFollow');
